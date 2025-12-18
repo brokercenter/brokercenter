@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>Capital Growth | Elite Investment Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+              oswald: ['Oswald', 'sans-serif'],
+            },
+            colors: {
+              // FOUNDATION: Dark Base
+              canvas: {
+                main: '#05070D',      // Negro azulado profundo
+                secondary: '#0A1020', // Secondary sections
+              },
+              // ACCENT: Azul Executive (New Palette)
+              brand: {
+                DEFAULT: '#1F3C88',   // Primary Executive Blue
+                hover: '#162F6A',     // Hover
+                active: '#0F234D',    // Active/Focus
+                soft: 'rgba(31, 60, 136, 0.45)', // Chart secondary
+              },
+              // TEXT: Context Aware
+              ink: {
+                // On Dark Base
+                primary: '#F2F6FA',   
+                secondary: '#A9B4C2', 
+                muted: '#6E7B8E',
+                // On White Glass
+                onWhite: {
+                   primary: '#0B1324',
+                   secondary: '#3A475C',
+                   muted: '#6B7280'
+                }
+              },
+              // SURFACES
+              glass: {
+                // Dark Glass (Inputs, Filters)
+                dark: 'rgba(255, 255, 255, 0.04)',
+                darkBorder: 'rgba(255, 255, 255, 0.14)',
+                darkHover: 'rgba(255, 255, 255, 0.08)',
+                
+                // White Glass (KPIs, Results, Decisions)
+                white: 'rgba(255, 255, 255, 0.85)', 
+                whiteBorder: 'rgba(255, 255, 255, 0.5)',
+                whiteHover: 'rgba(255, 255, 255, 0.95)',
+              },
+            },
+            backdropBlur: {
+              xs: '2px',
+              md: '12px',
+              xl: '18px', // Dark glass blur
+              '2xl': '24px', // White glass blur
+            },
+            boxShadow: {
+              'glass-dark': '0 8px 28px rgba(0,0,0,0.5)',
+              'glass-white': '0 12px 40px rgba(0,0,0,0.35)',
+              // Glow removed for executive style
+              'glow': 'none', 
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'scale-in': 'scaleIn 0.8s ease-out forwards',
+              'slide-up': 'slideUp 0.6s ease-out forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              scaleIn: {
+                '0%': { transform: 'scale(1.1)' },
+                '100%': { transform: 'scale(1)' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* SIMULATE 80% BROWSER ZOOM */
+      html {
+        font-size: 80%; /* 16px * 0.8 = 12.8px base size. Tailwind rems will scale accordingly. */
+      }
+
+      body {
+        background-color: #05070D;
+        color: #F2F6FA;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      
+      /* Executive Inputs */
+      input[type="range"] {
+        accent-color: #1F3C88; /* Updated to Azul Executive */
+      }
+      
+      /* Remove Spin Buttons for consistency in design and capture */
+      input[type=number]::-webkit-inner-spin-button, 
+      input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+      input[type=number] {
+        -moz-appearance: textfield;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Removal of auto-fill backgrounds */
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover, 
+      input:-webkit-autofill:focus, 
+      input:-webkit-autofill:active{
+          -webkit-box-shadow: 0 0 0 30px #0A1020 inset !important;
+          -webkit-text-fill-color: #F2F6FA !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.5.1",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "html2canvas": "https://esm.sh/html2canvas@1.4.1",
+    "jspdf": "https://esm.sh/jspdf@2.5.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
